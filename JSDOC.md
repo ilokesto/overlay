@@ -8,6 +8,9 @@ The CLI defaults to the current working directory. For another worktree, run
 Alternatively, use `node scripts/check-jsdoc.mjs --project /path/to/tsconfig.json`;
 its owned source root is the `src` directory beside that configuration.
 Compiler errors fail the command rather than silently losing semantic coverage.
+The tooling tests also inspect emitted declaration files in `dist` for retained
+`@description` and `@example` tags. Run `pnpm test` to build once and check both
+source documentation and emitted declarations.
 
 ## Covered declarations
 
