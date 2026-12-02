@@ -90,13 +90,12 @@ async function releaseFixture(t) {
   const run = { ...runFixture().run, head_sha: head, run_attempt: 1 };
   const artifact = { ...runFixture().artifact, name: `verified-package-${head}`,
     workflow_run: { id: run.id, head_sha: head }, digest: `sha256:${hash(bytes)}` };
-  const state = { main: head, published: false, mainReads: 0, advance: false, tag: null, artifact, calls: [] };
+  const state = { published: false, mainReads: 0, advance: false, tag: null, artifact };
   const github = async endpoint => {
-    state.calls.push(endpoint);
     if (endpoint === `repos/${repository}`) return { full_name: repository, default_branch: 'main' };
     if (endpoint.endsWith('/git/ref/heads/main')) {
       state.mainReads++;
-      return { object: { sha: state.advance && state.mainReads > 1 ? 'b'.repeat(40) : state.main } };
+      return { object: { sha: state.advance && state.mainReads > 1 ? 'b'.repeat(40) : head } };
     }
     if (endpoint.endsWith('/actions/workflows/ci.yml')) return runFixture().workflow;
     if (endpoint.includes('/actions/workflows/7/runs?')) return { workflow_runs: [run] };
@@ -107,7 +106,7 @@ async function releaseFixture(t) {
   };
   const registry = async () => ({ published: state.published,
     metadata: { name: manifest.name, version: manifest.version, dist: { integrity: 'sha512-Zml4dHVyZQ==' } } });
-  return { root, head, state, artifacts, packed, options: { root, sha: head, github, registry, downloadArtifact: async () => bytes } };
+  return { state, artifacts, packed, options: { root, sha: head, github, registry, downloadArtifact: async () => bytes } };
 }
 
 test('packRelease: real pnpm pack -> normalizes gzip OS byte and persists returned archive', async t => {
