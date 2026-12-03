@@ -1,7 +1,10 @@
 # @ilokesto/overlay
 
+Run `pnpm check` for the CI quality gate (typecheck, then the full test suite).
+Use `pnpm test:watch` for unit-test development.
+
 This repository owns one public library.
-Use Node 24.22.1 and pnpm 10.17.1. Run commands from this root.
+Use Node 24.22.1 and the pnpm version pinned in `package.json`. Run commands from this root.
 
 - Keep the provider-scoped React overlay runtime, `OverlayHost`/`OverlayProvider`
   contracts, and adapter lifecycle behavior intact. Overlay never depends on modal or toast.
