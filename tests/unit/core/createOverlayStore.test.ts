@@ -2,6 +2,21 @@ import { describe, it, expect } from "vitest";
 import { createOverlayStore } from "../../../src/core/createOverlayStore";
 
 describe("createOverlayStore", () => {
+  it("store callbacks: detached invocation -> publishes current items and retains the initial snapshot", () => {
+    const { open, subscribe, getSnapshot, getInitialSnapshot } = createOverlayStore();
+    const initialSnapshot = getInitialSnapshot();
+    const snapshots: Array<ReturnType<typeof getSnapshot>> = [];
+    const unsubscribe = subscribe(() => snapshots.push(getSnapshot()));
+
+    open({ id: "detached", type: "modal" });
+
+    expect(snapshots).toEqual([getSnapshot()]);
+    expect(snapshots[0][0].id).toBe("detached");
+    expect(getInitialSnapshot()).toBe(initialSnapshot);
+    expect(initialSnapshot).toEqual([]);
+    unsubscribe();
+  });
+
   describe("open", () => {
     it("adds item to snapshot after open", () => {
       const store = createOverlayStore();

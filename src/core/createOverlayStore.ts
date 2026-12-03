@@ -1,4 +1,4 @@
-import { createStore } from "@ilokesto/store";
+import { Store } from "@ilokesto/store";
 import { overlayItemIdentity } from "./overlayItemIdentity";
 import type { OverlayItemWithIdentity } from "./overlayItemIdentity";
 import type {
@@ -52,7 +52,7 @@ function createOverlayItem(options: DisplayOptions, id: OverlayId): OverlayItemW
  * ```
  */
 export function createOverlayStore(): OverlayStoreApi {
-  const store = createStore<OverlayState>({ items: [] });
+  const store = new Store<OverlayState>({ items: [] });
   const pendingSettlers = new Map<OverlayId, PendingSettler>();
   const pendingRequests = new Map<OverlayId, OverlayRequest>();
   let counter = 0;
@@ -110,7 +110,7 @@ export function createOverlayStore(): OverlayStoreApi {
   function transitionToClosing(
     updateItem: (item: OverlayItem) => OverlayItem,
   ): void {
-    store.setState((prev) => ({
+    store.update((prev) => ({
       ...prev,
       items: prev.items.map((item) =>
         item.status === "closing" ? item : updateItem(item),
@@ -165,7 +165,7 @@ export function createOverlayStore(): OverlayStoreApi {
 
     settle(targetId, targetItem);
 
-    store.setState((prev) => ({
+    store.update((prev) => ({
       ...prev,
       items: prev.items.filter((item) => item.id !== targetId),
     }));
@@ -176,7 +176,7 @@ export function createOverlayStore(): OverlayStoreApi {
       settle(item.id, item);
     }
 
-    store.setState((prev) => ({
+    store.update((prev) => ({
       ...prev,
       items: [],
     }));
