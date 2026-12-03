@@ -1,5 +1,11 @@
 # @ilokesto/overlay
 
+## 2.1.0
+
+### Minor Changes
+
+- 74e7c65: Upgrade the backing store to @ilokesto/store v3 while preserving the overlay API and lifecycle behavior.
+
 ## 2.0.4
 
 ### Patch Changes
